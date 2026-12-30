@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+Database/*.db
+dist/
+build/
+.DS_Store

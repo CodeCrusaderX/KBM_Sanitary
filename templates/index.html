@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KBM_Sanitary - KanakBuildMart Sanitary</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">KBM_Sanitary</span>
+      <span class="brand-sub">KanakBuildMart Sanitary</span>
+    </div>
+    <nav class="nav-menus">
+      <div class="nav-group nav-dropdown">
+        <button type="button" class="nav-btn nav-dropdown-toggle" id="nav-master-toggle">Master &#9662;</button>
+        <div class="nav-dropdown-menu" id="nav-master-menu">
+          <button type="button" class="nav-btn nav-dropdown-item" id="nav-categories" data-page="categories">Category</button>
+          <button type="button" class="nav-btn nav-dropdown-item" id="nav-items" data-page="items">Item</button>
+          <button type="button" class="nav-btn nav-dropdown-item" id="nav-parties" data-page="parties">Party</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">Entry:</span>
+        <button type="button" class="nav-btn active" id="nav-estimate" data-page="estimate">Estimate</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Centered Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 class="modal-title">Confirm Delete</h3>
+      <p id="confirm-message" class="modal-message">Are you sure you want to delete this record?</p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-yes" class="btn btn-delete">Yes, Delete</button>
+        <button type="button" id="confirm-no" class="btn btn-clear">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estimate Search Modal -->
+  <div id="estimate-search-modal" class="modal-overlay hidden">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h3 class="modal-title">Search Estimates</h3>
+        <button type="button" id="est-search-close" class="btn btn-clear btn-sm">Close</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="est-search-input" class="form-control" placeholder="Search by ENo., Party Name, Date, or City...">
+        <button type="button" id="est-search-go" class="btn btn-search">Search</button>
+      </div>
+      <div class="table-wrap modal-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ENo.</th>
+              <th>Date</th>
+              <th>Party Name</th>
+              <th>City</th>
+              <th class="num">Net Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="est-search-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <!-- ==================== ESTIMATE PAGE (Default) ==================== -->
+    <section id="page-estimate" class="page-section theme-estimate">
+      <div class="page-header">
+        <h2>Estimate Entry</h2>
+      </div>
+
+      <div class="card">
+        <input type="hidden" id="est-id">
+        <input type="hidden" id="est-party-id">
+
+        <div class="form-grid est-header-grid">
+          <div class="form-group">
+            <label for="est-no">ENo. <span class="req">*</span></label>
+            <input type="text" id="est-no" class="form-control enter-nav" data-next="est-date">
+          </div>
+          <div class="form-group">
+            <label for="est-date">E Date <span class="req">*</span></label>
+            <input type="date" id="est-date" class="form-control enter-nav" data-next="est-party-name">
+          </div>
+          <div class="form-group span-2 autocomplete-wrap">
+            <label for="est-party-name">Party Name <span class="req">*</span></label>
+            <input type="text" id="est-party-name" class="form-control enter-nav" autocomplete="off" placeholder="Type to search Party Master...">
+            <div id="est-party-dropdown" class="autocomplete-list hidden"></div>
+          </div>
+          <div class="form-group">
+            <label for="est-mobile">Mobile No.</label>
+            <input type="text" id="est-mobile" class="form-control" readonly tabindex="-1">
+          </div>
+          <div class="form-group">
+            <label for="est-addr1">Address 1</label>
+            <input type="text" id="est-addr1" class="form-control" readonly tabindex="-1">
+          </div>
+          <div class="form-group">
+            <label for="est-addr2">Address 2</label>
+            <input type="text" id="est-addr2" class="form-control" readonly tabindex="-1">
+          </div>
+          <div class="form-group">
+            <label for="est-city">City</label>
+            <input type="text" id="est-city" class="form-control" readonly tabindex="-1">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-toolbar">
+          <h3>Line Items</h3>
+          <button type="button" id="est-add-row" class="btn btn-new btn-sm">+ Add Row</button>
+        </div>
+        <div class="table-wrap est-table-wrap">
+          <table class="data-table est-grid-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">S.No</th>
+                <th style="min-width: 220px;">ItemName</th>
+                <th style="width: 90px;" class="num">Qty</th>
+                <th style="width: 100px;" class="num">MRP</th>
+                <th style="width: 90px;" class="num">Disc %</th>
+                <th style="width: 110px;" class="num">BaseRate</th>
+                <th style="width: 120px;" class="num">Amount</th>
+                <th style="width: 60px;">Del</th>
+              </tr>
+            </thead>
+            <tbody id="est-items-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card est-footer-card">
+        <div class="est-footer-grid">
+          <div class="form-group">
+            <label for="est-remark">Remark</label>
+            <input type="text" id="est-remark" class="form-control" placeholder="Optional estimate remark...">
+          </div>
+          <div class="totals-box">
+            <div class="total-row">
+              <label for="est-total">Total</label>
+              <input type="text" id="est-total" class="form-control num" value="0.00" readonly tabindex="-1">
+            </div>
+            <div class="total-row">
+              <label for="est-adj">Adjustment (Adj.)</label>
+              <input type="text" id="est-adj" class="form-control num select-on-focus" value="0.00">
+            </div>
+            <div class="total-row net-row">
+              <label for="est-net">Net Amount</label>
+              <input type="text" id="est-net" class="form-control num" value="0.00" readonly tabindex="-1">
+            </div>
+          </div>
+        </div>
+        <div class="action-bar" style="margin-top: 14px;">
+          <button type="button" id="est-btn-save" class="btn btn-save">Save</button>
+          <button type="button" id="est-btn-new" class="btn btn-new">New</button>
+          <button type="button" id="est-btn-update" class="btn btn-update" disabled>Update</button>
+          <button type="button" id="est-btn-delete" class="btn btn-delete" disabled>Delete</button>
+          <button type="button" id="est-btn-search" class="btn btn-search">Search</button>
+          <button type="button" id="est-btn-clear" class="btn btn-clear">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ITEM MASTER PAGE ==================== -->
+    <!-- ==================== CATEGORY MASTER PAGE ==================== -->
+    <section id="page-categories" class="page-section theme-categories hidden">
+      <div class="page-header">
+        <h2>Category Master</h2>
+      </div>
+
+      <div class="master-split">
+        <div class="master-left card">
+          <input type="hidden" id="cat-id">
+          <div class="master-form-rows">
+            <div class="master-row">
+              <label for="cat-name">Category Name <span class="req">*</span></label>
+              <input type="text" id="cat-name" class="form-control enter-nav" data-next="cat-remark" placeholder="Enter unique category name">
+            </div>
+            <div class="master-row">
+              <label for="cat-remark">Remark</label>
+              <input type="text" id="cat-remark" class="form-control" placeholder="Optional remark">
+            </div>
+          </div>
+          <div class="action-bar master-actions">
+            <button type="button" id="cat-btn-save" class="btn btn-save">Save</button>
+            <button type="button" id="cat-btn-new" class="btn btn-new">New</button>
+            <button type="button" id="cat-btn-update" class="btn btn-update" disabled>Update</button>
+            <button type="button" id="cat-btn-delete" class="btn btn-delete" disabled>Delete</button>
+            <button type="button" id="cat-btn-search" class="btn btn-search">Search</button>
+            <button type="button" id="cat-btn-clear" class="btn btn-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="master-right card">
+          <div class="search-bar">
+            <input type="text" id="cat-search-input" class="form-control" placeholder="Search categories by name or remark...">
+            <button type="button" id="cat-search-go" class="btn btn-search btn-sm">Filter</button>
+          </div>
+          <div class="table-wrap master-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:60px;">SNo.</th>
+                  <th>Category Name</th>
+                </tr>
+              </thead>
+              <tbody id="categories-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-items" class="page-section theme-items hidden">
+      <div class="page-header">
+        <h2>Item Master</h2>
+      </div>
+
+      <div class="master-split">
+        <div class="master-left card">
+          <input type="hidden" id="item-id">
+          <div class="master-form-rows">
+            <div class="master-row">
+              <label for="item-category">Category</label>
+              <select id="item-category" class="form-control enter-nav" data-next="item-name">
+                <option value="">-- Select Category --</option>
+              </select>
+            </div>
+            <div class="master-row">
+              <label for="item-name">ItemName <span class="req">*</span></label>
+              <input type="text" id="item-name" class="form-control enter-nav" data-next="item-mrp" placeholder="Enter unique item name">
+            </div>
+            <div class="master-row">
+              <label for="item-mrp">MRP</label>
+              <input type="text" id="item-mrp" class="form-control num enter-nav select-on-focus" data-next="item-discount" value="0.00">
+            </div>
+            <div class="master-row">
+              <label for="item-discount">Discount (%)</label>
+              <input type="text" id="item-discount" class="form-control num enter-nav select-on-focus" data-next="item-base-rate" value="0.00">
+            </div>
+            <div class="master-row">
+              <label for="item-base-rate">BaseRate</label>
+              <input type="text" id="item-base-rate" class="form-control num enter-nav select-on-focus" data-next="item-opening-stock" value="0.00">
+            </div>
+            <div class="master-row">
+              <label for="item-opening-stock">OpeningStock</label>
+              <input type="text" id="item-opening-stock" class="form-control num enter-nav select-on-focus" data-next="item-remark" value="0.000">
+            </div>
+            <div class="master-row">
+              <label for="item-remark">Remark</label>
+              <input type="text" id="item-remark" class="form-control" placeholder="Optional remark">
+            </div>
+          </div>
+          <div class="action-bar master-actions">
+            <button type="button" id="item-btn-save" class="btn btn-save">Save</button>
+            <button type="button" id="item-btn-new" class="btn btn-new">New</button>
+            <button type="button" id="item-btn-update" class="btn btn-update" disabled>Update</button>
+            <button type="button" id="item-btn-delete" class="btn btn-delete" disabled>Delete</button>
+            <button type="button" id="item-btn-search" class="btn btn-search">Search</button>
+            <button type="button" id="item-btn-clear" class="btn btn-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="master-right card">
+          <div class="search-bar">
+            <input type="text" id="item-search-input" class="form-control" placeholder="Search items by name or remark...">
+            <button type="button" id="item-search-go" class="btn btn-search btn-sm">Filter</button>
+          </div>
+          <div class="table-wrap master-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ItemName</th>
+                  <th class="num">MRP</th>
+                  <th class="num">Discount %</th>
+                  <th class="num">BaseRate</th>
+                  <th class="num">OpeningStock</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody id="items-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PARTY MASTER PAGE ==================== -->
+    <section id="page-parties" class="page-section theme-parties hidden">
+      <div class="page-header">
+        <h2>Party Master</h2>
+      </div>
+
+      <div class="master-split">
+        <div class="master-left card">
+          <input type="hidden" id="party-id">
+          <div class="master-form-rows">
+            <div class="master-row">
+              <label for="party-name">PartyName <span class="req">*</span></label>
+              <input type="text" id="party-name" class="form-control enter-nav" data-next="party-addr1" placeholder="Enter unique party name">
+            </div>
+            <div class="master-row">
+              <label for="party-addr1">Address1</label>
+              <input type="text" id="party-addr1" class="form-control enter-nav" data-next="party-addr2">
+            </div>
+            <div class="master-row">
+              <label for="party-addr2">Address2</label>
+              <input type="text" id="party-addr2" class="form-control enter-nav" data-next="party-city">
+            </div>
+            <div class="master-row">
+              <label for="party-city">City</label>
+              <input type="text" id="party-city" class="form-control enter-nav" data-next="party-mobile">
+            </div>
+            <div class="master-row">
+              <label for="party-mobile">Mobile No.</label>
+              <input type="text" id="party-mobile" class="form-control enter-nav" data-next="party-remark">
+            </div>
+            <div class="master-row">
+              <label for="party-remark">Remark</label>
+              <input type="text" id="party-remark" class="form-control" placeholder="Optional remark">
+            </div>
+          </div>
+          <div class="action-bar master-actions">
+            <button type="button" id="party-btn-save" class="btn btn-save">Save</button>
+            <button type="button" id="party-btn-new" class="btn btn-new">New</button>
+            <button type="button" id="party-btn-update" class="btn btn-update" disabled>Update</button>
+            <button type="button" id="party-btn-delete" class="btn btn-delete" disabled>Delete</button>
+            <button type="button" id="party-btn-search" class="btn btn-search">Search</button>
+            <button type="button" id="party-btn-clear" class="btn btn-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="master-right card">
+          <div class="search-bar">
+            <input type="text" id="party-search-input" class="form-control" placeholder="Search parties by name, city, mobile, or remark...">
+            <button type="button" id="party-search-go" class="btn btn-search btn-sm">Filter</button>
+          </div>
+          <div class="table-wrap master-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>PartyName</th>
+                  <th>Address1</th>
+                  <th>Address2</th>
+                  <th>City</th>
+                  <th>Mobile No.</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody id="parties-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
