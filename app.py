@@ -83,7 +83,7 @@ def create_category():
     if not name:
         return jsonify({'error': 'Category Name is required.'}), 400
     remark = (data.get('remark') or '').strip()
-    now = now_iso()
+    now = get_now_str()
     conn = get_db()
     try:
         existing = conn.execute(
@@ -110,7 +110,7 @@ def update_category(cat_id):
     if not name:
         return jsonify({'error': 'Category Name is required.'}), 400
     remark = (data.get('remark') or '').strip()
-    now = now_iso()
+    now = get_now_str()
     conn = get_db()
     try:
         existing = conn.execute(
@@ -671,7 +671,27 @@ def open_browser():
     webbrowser.open('http://127.0.0.1:8765')
 
 
+@app.route('/api/estimates/<int:est_id>/pdf', methods=['GET'])
+def print_estimate_pdf(est_id):
+    from flask import send_file
+    from pdf_service import generate_estimate_pdf
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        cur.execute('SELECT * FROM estimates WHERE id = ?', (est_id,))
+        est = cur.fetchone()
+        if est is None:
+            return jsonify({'error': 'Estimate not found.'}), 404
+        cur.execute('SELECT * FROM estimate_items WHERE estimate_id = ? ORDER BY s_no ASC', (est_id,))
+        items = [row_to_dict(r) for r in cur.fetchall()]
+        pdf_path = generate_estimate_pdf(row_to_dict(est), items)
+        return send_file(pdf_path, mimetype='application/pdf')
+    finally:
+        conn.close()
+
+
 if __name__ == '__main__':
     if '--no-browser' not in sys.argv:
         threading.Timer(1.0, open_browser).start()
     app.run(host='127.0.0.1', port=8765, debug=False)
+

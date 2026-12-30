@@ -945,3 +945,20 @@
     }, true);
   });
 })();
+
+// Print Estimate button
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    var printBtn = document.getElementById('est-btn-print');
+    if (printBtn) {
+      printBtn.onclick = function () {
+        var estId = document.getElementById('est-id').value;
+        if (!estId) {
+          alert('Please save or load an estimate first before printing.');
+          return;
+        }
+        window.open('/api/estimates/' + estId + '/pdf', '_blank');
+      };
+    }
+  });
+})();
