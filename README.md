@@ -33,5 +33,5 @@ The server starts on `http://127.0.0.1:8765` and initializes `Database/kbm_sanit
 
 ## Building Windows `.exe`
 
-- **GitHub Actions**: Every push to `main` runs `.github/workflows/build-windows.yml` on `windows-latest` and uploads `KBM_Sanitary-Windows` containing `KBM_Sanitary.exe` and `build_exe.spec` (`Database/` and `Reports/` are created automatically next to the `.exe` on first run).
+- **GitHub Actions**: Every push to `main` runs `.github/workflows/build-windows.yml` on `windows-latest` and uploads `KBM_Sanitary-Windows` containing `KBM_Sanitary.exe`, `build_exe.spec`, `Database/`, and `Reports/`.
 - **Local Windows (including Windows XP with Python 3.4 + PyInstaller 3.x)**: Run `build_exe.bat`.
