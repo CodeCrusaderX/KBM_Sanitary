@@ -24,7 +24,7 @@ jobs:
           pip install pyinstaller
 
       - name: Build KBM_Sanitary.exe
-        run: pyinstaller --noconfirm --collect-all flask --collect-all werkzeug --collect-all jinja2 --collect-all fpdf build_exe.spec
+        run: pyinstaller --noconfirm build_exe.spec
 
       - name: Package release folder
         shell: pwsh
