@@ -11,7 +11,10 @@ a = Analysis(
         ('templates', 'templates'),
         ('static', 'static'),
     ],
-    hiddenimports=['sqlite3'],
+    hiddenimports=[
+        'sqlite3', 'flask', 'werkzeug', 'jinja2', 'itsdangerous',
+        'markupsafe', 'click', 'fpdf', 'db', 'pdf_service'
+    ],
     hookspath=[],
     runtime_hooks=[],
     excludes=[],
