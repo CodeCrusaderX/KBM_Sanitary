@@ -962,3 +962,42 @@
     }
   });
 })();
+
+// Enter-key navigation for Estimate line-item cells & Adjustment
+(function () {
+  document.addEventListener('keydown', function (e) {
+    if ((e.keyCode || e.which) !== 13) return;
+    var el = e.target;
+    if (!el || !el.className) return;
+
+    if (el.id === 'est-adj') {
+      e.preventDefault();
+      var rem = document.getElementById('est-remark');
+      if (rem) rem.focus();
+      return;
+    }
+
+    var row = el.closest ? el.closest('tr') : null;
+    if (!row) return;
+    var order = ['.est-row-qty', '.est-row-mrp', '.est-row-disc', '.est-row-rate'];
+    for (var i = 0; i < order.length; i++) {
+      if (el.className.indexOf(order[i].slice(1)) !== -1) {
+        e.preventDefault();
+        if (i + 1 < order.length) {
+          var nextCell = row.querySelector(order[i + 1]);
+          if (nextCell) nextCell.focus();
+        } else {
+          var nextRow = row.nextElementSibling;
+          if (nextRow) {
+            var nextItem = nextRow.querySelector('.est-row-item-name');
+            if (nextItem) nextItem.focus();
+          } else {
+            var addBtn = document.getElementById('est-add-row');
+            if (addBtn) addBtn.focus();
+          }
+        }
+        return;
+      }
+    }
+  });
+})();

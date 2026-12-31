@@ -691,6 +691,9 @@ def print_estimate_pdf(est_id):
 
 
 if __name__ == '__main__':
+    from pdf_service import REPORTS_DIR
+    if not os.path.exists(REPORTS_DIR):
+        os.makedirs(REPORTS_DIR)
     if '--no-browser' not in sys.argv:
         threading.Timer(1.0, open_browser).start()
     app.run(host='127.0.0.1', port=8766, debug=False)
