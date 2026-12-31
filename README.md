@@ -16,6 +16,7 @@ Billing and inventory application for the Sanitary section of KanakTraders, buil
   - Sequential direct numbering (`1`, `2`, `3`, ...) and `Enter` on `ENo.` to load an existing estimate.
   - Real-time `Party Name` autocomplete that auto-populates `Address1`, `Address2`, `City`, and `Mobile No.`.
   - Real-time `ItemName` autocomplete in the line-items grid that auto-fills `MRP`, `Disc %`, and `BaseRate`, with live `Amount`, `Total`, `Adjustment (Adj.)`, and `Net Amount` calculations.
+  - **1/4th A4 Estimate PDF Print** (`Print` button -> `Reports/Estimate_<e_no>.pdf` via `fpdf2`).
 
 ---
 
@@ -32,5 +33,5 @@ The server starts on `http://127.0.0.1:8765` and initializes `Database/kbm_sanit
 
 ## Building Windows `.exe`
 
-- **GitHub Actions**: Every push to `main` runs `.github/workflows/build-windows.yml` on `windows-latest` and uploads `KBM_Sanitary-Windows` as a workflow artifact.
+- **GitHub Actions**: Every push to `main` runs `.github/workflows/build-windows.yml` on `windows-latest` and uploads `KBM_Sanitary-Windows` containing `KBM_Sanitary.exe` and `build_exe.spec` (`Database/` and `Reports/` are created automatically next to the `.exe` on first run).
 - **Local Windows (including Windows XP with Python 3.4 + PyInstaller 3.x)**: Run `build_exe.bat`.
