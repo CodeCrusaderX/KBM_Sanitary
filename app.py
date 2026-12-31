@@ -668,7 +668,7 @@ def delete_estimate(est_id):
 
 def open_browser():
     """Open default web browser to the local server URL."""
-    webbrowser.open('http://127.0.0.1:8765')
+    webbrowser.open('http://127.0.0.1:8766')
 
 
 @app.route('/api/estimates/<int:est_id>/pdf', methods=['GET'])
@@ -693,5 +693,5 @@ def print_estimate_pdf(est_id):
 if __name__ == '__main__':
     if '--no-browser' not in sys.argv:
         threading.Timer(1.0, open_browser).start()
-    app.run(host='127.0.0.1', port=8765, debug=False)
+    app.run(host='127.0.0.1', port=8766, debug=False)
 

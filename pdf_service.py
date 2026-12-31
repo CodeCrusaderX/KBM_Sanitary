@@ -1,8 +1,12 @@
 import os
+import sys
 from datetime import datetime
 from fpdf import FPDF
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REPORTS_DIR = os.path.join(BASE_DIR, 'Reports')
 
 A4_WIDTH = 210.0

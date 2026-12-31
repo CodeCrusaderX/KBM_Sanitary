@@ -27,7 +27,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The server starts on `http://127.0.0.1:8765` and initializes `Database/kbm_sanitary.db` automatically.
+The server starts on `http://127.0.0.1:8766` and initializes `Database/kbm_sanitary.db` automatically.
 
 ---
 

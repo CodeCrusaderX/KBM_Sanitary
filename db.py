@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 import os
+import sys
 import sqlite3
 from datetime import datetime
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_DIR = os.path.join(BASE_DIR, 'Database')
 DB_PATH = os.path.join(DB_DIR, 'kbm_sanitary.db')
 
