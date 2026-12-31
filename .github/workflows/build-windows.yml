@@ -22,6 +22,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pyinstaller
+          python -c "import flask, fpdf; print(flask.__file__, fpdf.__file__)"
 
       - name: Build KBM_Sanitary.exe
         run: pyinstaller --noconfirm build_exe.spec
