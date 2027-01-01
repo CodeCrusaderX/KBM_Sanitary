@@ -1001,3 +1001,54 @@
     }
   });
 })();
+
+// Enter on last field focuses first enabled action button; ArrowLeft/ArrowRight cycles buttons
+(function () {
+  var lastFieldMap = {
+    'cat-remark': '#page-categories .master-actions .btn',
+    'item-remark': '#page-items .master-actions .btn',
+    'party-remark': '#page-parties .master-actions .btn',
+    'est-remark': '#page-estimate .action-bar .btn'
+  };
+
+  function getEnabledButtons(selector) {
+    var all = document.querySelectorAll(selector);
+    var res = [];
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i].disabled) res.push(all[i]);
+    }
+    return res;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var key = e.keyCode || e.which;
+    var el = e.target;
+    if (!el) return;
+
+    if (key === 13 && el.id && lastFieldMap[el.id]) {
+      e.preventDefault();
+      var btns = getEnabledButtons(lastFieldMap[el.id]);
+      if (btns.length > 0) btns[0].focus();
+      return;
+    }
+
+    if ((key === 37 || key === 39) && el.className && el.className.indexOf('btn') !== -1) {
+      var bar = el.parentNode;
+      if (!bar || !bar.className || bar.className.indexOf('action-bar') === -1) return;
+      var btns = [];
+      var children = bar.querySelectorAll('.btn');
+      for (var i = 0; i < children.length; i++) {
+        if (!children[i].disabled) btns.push(children[i]);
+      }
+      var idx = -1;
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j] === el) { idx = j; break; }
+      }
+      if (idx !== -1 && btns.length > 0) {
+        e.preventDefault();
+        var nextIdx = key === 39 ? (idx + 1) % btns.length : (idx - 1 + btns.length) % btns.length;
+        btns[nextIdx].focus();
+      }
+    }
+  });
+})();
