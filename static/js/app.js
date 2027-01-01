@@ -1052,3 +1052,108 @@
     }
   });
 })();
+
+// Yes/No Confirmation Modal for Save, Update, Delete & Add New Item (with ArrowLeft/ArrowRight + Enter)
+(function () {
+  var bypassConfirm = false;
+
+  function showYesNo(title, msg, onYes) {
+    var modal = document.getElementById('confirm-modal');
+    var titleEl = modal ? modal.querySelector('.modal-title') : null;
+    var msgEl = document.getElementById('confirm-message');
+    var yesBtn = document.getElementById('confirm-yes');
+    var noBtn = document.getElementById('confirm-no');
+    if (!modal || !yesBtn || !noBtn) {
+      if (confirm(msg)) onYes();
+      return;
+    }
+
+    if (titleEl) titleEl.textContent = title;
+    if (msgEl) msgEl.textContent = msg;
+    yesBtn.textContent = 'Yes';
+    noBtn.textContent = 'No';
+    modal.className = modal.className.replace(' hidden', '');
+    yesBtn.focus();
+
+    function close() {
+      if (modal.className.indexOf('hidden') === -1) modal.className += ' hidden';
+      document.removeEventListener('keydown', onKey, true);
+    }
+
+    function onKey(e) {
+      var k = e.keyCode || e.which;
+      if (k === 37 || k === 39) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (document.activeElement === yesBtn) noBtn.focus();
+        else yesBtn.focus();
+      } else if (k === 27) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    }
+
+    document.addEventListener('keydown', onKey, true);
+    yesBtn.onclick = function () {
+      close();
+      onYes();
+    };
+    noBtn.onclick = function () {
+      close();
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var confirmMap = {
+      'cat-btn-save': ['Confirm Save', 'Do you want to save this category?'],
+      'cat-btn-update': ['Confirm Update', 'Do you want to update this category?'],
+      'cat-btn-delete': ['Confirm Delete', 'Do you want to delete this category?'],
+      'item-btn-save': ['Confirm Save', 'Do you want to save this item?'],
+      'item-btn-update': ['Confirm Update', 'Do you want to update this item?'],
+      'item-btn-delete': ['Confirm Delete', 'Do you want to delete this item?'],
+      'party-btn-save': ['Confirm Save', 'Do you want to save this party?'],
+      'party-btn-update': ['Confirm Update', 'Do you want to update this party?'],
+      'party-btn-delete': ['Confirm Delete', 'Do you want to delete this party?'],
+      'est-btn-save': ['Confirm Save', 'Do you want to save this estimate?'],
+      'est-btn-update': ['Confirm Update', 'Do you want to update this estimate?'],
+      'est-btn-delete': ['Confirm Delete', 'Do you want to delete this estimate?']
+    };
+
+    Object.keys(confirmMap).forEach(function (btnId) {
+      var btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        if (bypassConfirm) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var info = confirmMap[btnId];
+        showYesNo(info[0], info[1], function () {
+          bypassConfirm = true;
+          btn.click();
+          bypassConfirm = false;
+        });
+      }, true);
+    });
+
+    // Ask "Do you want to add a new item?" on Enter from last row's BaseRate
+    document.addEventListener('keydown', function (e) {
+      if ((e.keyCode || e.which) !== 13) return;
+      var el = e.target;
+      if (!el || !el.className || el.className.indexOf('est-row-rate') === -1) return;
+      var row = el.closest ? el.closest('tr') : null;
+      if (!row || row.nextElementSibling) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showYesNo('Add New Item', 'Do you want to add a new item?', function () {
+        var addBtn = document.getElementById('est-add-row');
+        if (addBtn) addBtn.click();
+        var tbody = document.getElementById('est-items-tbody');
+        if (tbody && tbody.lastElementChild) {
+          var itemInp = tbody.lastElementChild.querySelector('.est-row-item-name');
+          if (itemInp) itemInp.focus();
+        }
+      });
+    }, true);
+  });
+})();

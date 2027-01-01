@@ -17,6 +17,7 @@ Billing and inventory application for the Sanitary section of KanakTraders, buil
   - Real-time `Party Name` autocomplete that auto-populates `Address1`, `Address2`, `City`, and `Mobile No.`.
   - Real-time `ItemName` autocomplete in the line-items grid that auto-fills `MRP`, `Disc %`, and `BaseRate`, with live `Amount`, `Total`, `Adjustment (Adj.)`, and `Net Amount` calculations.
   - **1/4th A4 Estimate PDF Print** (`Print` button -> `Reports/Estimate_<e_no>.pdf` via `fpdf2`).
+  - **Keyboard & Confirmation Workflows**: `Enter` key navigation across fields and action buttons, `+ Add Item` prompt on the last row, and `Yes/No` confirmation dialogs (with `ArrowLeft`/`ArrowRight` + `Enter`) for Save, Update, and Delete.
 
 ---
 
